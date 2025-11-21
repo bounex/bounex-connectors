@@ -1,0 +1,219 @@
+name: Validate Connector
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          npm install -g ajv-cli
+          npm install -g prettier
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            connectors/**/*.json
+            examples/**/*.json
+
+      - name: Validate JSON syntax
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Validating JSON syntax for changed files..."
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            echo "Checking $file"
+            if ! jq empty "$file"; then
+              echo "❌ Invalid JSON syntax in $file"
+              exit 1
+            fi
+            echo "✅ Valid JSON: $file"
+          done
+
+      - name: Validate against schema
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Validating connectors against schema..."
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            if [[ $file == connectors/* ]]; then
+              echo "Validating $file against schema..."
+              ajv validate -s connector-schema.json -d "$file"
+              if [ $? -ne 0 ]; then
+                echo "❌ Schema validation failed for $file"
+                exit 1
+              fi
+              echo "✅ Schema valid: $file"
+            fi
+          done
+
+      - name: Check naming conventions
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking naming conventions..."
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            if [[ $file == connectors/* ]]; then
+              # Extract slug from JSON
+              slug=$(jq -r '.slug' "$file")
+              filename=$(basename "$file" .json)
+
+              # Check if filename matches slug
+              if [ "$filename" != "$slug" ]; then
+                echo "❌ Filename '$filename' doesn't match slug '$slug' in $file"
+                echo "   Filename should be: $slug.json"
+                exit 1
+              fi
+
+              # Check slug format (lowercase, hyphens only)
+              if ! [[ $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+                echo "❌ Invalid slug format '$slug' in $file"
+                echo "   Slug must be lowercase with hyphens only"
+                exit 1
+              fi
+
+              echo "✅ Naming convention OK: $file"
+            fi
+          done
+
+      - name: Check for duplicates
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking for duplicate connectors..."
+
+          # Create array of all slugs
+          declare -A slugs
+
+          for file in connectors/**/*.json; do
+            if [ -f "$file" ]; then
+              slug=$(jq -r '.slug' "$file")
+              if [ -n "${slugs[$slug]}" ]; then
+                echo "❌ Duplicate slug '$slug' found:"
+                echo "   File 1: ${slugs[$slug]}"
+                echo "   File 2: $file"
+                exit 1
+              fi
+              slugs[$slug]=$file
+            fi
+          done
+
+          echo "✅ No duplicate connectors found"
+
+      - name: Validate required fields
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking required fields..."
+          required_fields=("name" "slug" "version" "type" "category")
+
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            if [[ $file == connectors/* ]]; then
+              echo "Checking required fields in $file..."
+
+              for field in "${required_fields[@]}"; do
+                value=$(jq -r ".$field" "$file")
+                if [ "$value" == "null" ] || [ -z "$value" ]; then
+                  echo "❌ Missing required field '$field' in $file"
+                  exit 1
+                fi
+              done
+
+              echo "✅ All required fields present: $file"
+            fi
+          done
+
+      - name: Check version format
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking version format..."
+
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            if [[ $file == connectors/* ]]; then
+              version=$(jq -r '.version' "$file")
+
+              # Check semver format (major.minor.patch)
+              if ! [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "❌ Invalid version format '$version' in $file"
+                echo "   Version must follow semantic versioning (e.g., 1.0.0)"
+                exit 1
+              fi
+
+              echo "✅ Valid version: $version ($file)"
+            fi
+          done
+
+      - name: Security scan
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Scanning for security issues..."
+
+          # Check for hardcoded credentials
+          sensitive_patterns=("password.*:.*['\"].*['\"]" "apiKey.*:.*['\"].*['\"]" "secret.*:.*['\"].*['\"]" "token.*:.*['\"].*['\"]")
+
+          for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+            if [[ $file == connectors/* ]]; then
+              content=$(cat "$file")
+
+              for pattern in "${sensitive_patterns[@]}"; do
+                if echo "$content" | grep -qiE "$pattern"; then
+                  echo "⚠️  Warning: Possible credential found in $file"
+                  echo "   Please ensure no real credentials are committed"
+                fi
+              done
+            fi
+          done
+
+          echo "✅ Security scan completed"
+
+      - name: Generate report
+        if: always()
+        run: |
+          echo "## Validation Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Changed Files:** ${{ steps.changed-files.outputs.all_changed_files_count }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          if [ "${{ steps.changed-files.outputs.any_changed }}" == "true" ]; then
+            echo "### Files Validated:" >> $GITHUB_STEP_SUMMARY
+            for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+              echo "- \`$file\`" >> $GITHUB_STEP_SUMMARY
+            done
+          fi
+
+      - name: Auto-approve if valid
+        if: success() && github.event_name == 'pull_request'
+        uses: hmarr/auto-approve-action@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment on PR
+        if: success() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ All validation checks passed! Your connector is ready for review by maintainers.'
+            })
+
+      - name: Fail if validation errors
+        if: failure()
+        run: |
+          echo "❌ Validation failed! Please fix the errors above and resubmit."
+          exit 1

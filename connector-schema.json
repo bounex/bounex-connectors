@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bounex.com/schemas/connector-manifest.json",
+  "title": "Bounex Connector Manifest",
+  "description": "Schema for Bounex platform connector manifests",
+  "type": "object",
+  "required": ["name", "slug", "version", "category", "type"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Display name of the connector",
+      "minLength": 3,
+      "maxLength": 100,
+      "examples": ["Salesforce CRM", "Stripe Payments"]
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier (lowercase, hyphens only)",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 50,
+      "examples": ["salesforce", "stripe", "google-sheets"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version (major.minor.patch)",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": ["1.0.0", "2.3.1"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of what the connector does",
+      "maxLength": 500
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Publisher/author name",
+      "examples": ["Bounex Team", "Community"]
+    },
+    "type": {
+      "type": "string",
+      "enum": ["Standard", "Custom", "Community", "Enterprise"],
+      "description": "Connector type classification"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "CRM",
+        "ERP",
+        "Ecommerce",
+        "Marketing",
+        "Communication",
+        "Storage",
+        "Database",
+        "Analytics",
+        "ProjectManagement",
+        "HumanResources",
+        "Finance",
+        "Other"
+      ],
+      "description": "Primary category of the connector"
+    },
+    "iconUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to connector icon (SVG or PNG, max 512x512)"
+    },
+    "documentationUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to connector documentation"
+    },
+    "configurationSchema": {
+      "type": "string",
+      "description": "JSON Schema defining connector configuration",
+      "contentMediaType": "application/json"
+    },
+    "authenticationSchema": {
+      "type": "string",
+      "description": "JSON Schema defining authentication configuration",
+      "contentMediaType": "application/json"
+    },
+    "supportedOperations": {
+      "type": "string",
+      "description": "JSON array of supported operations",
+      "contentMediaType": "application/json"
+    },
+    "supportsWebhooks": {
+      "type": "boolean",
+      "description": "Whether connector supports webhooks",
+      "default": false
+    },
+    "supportsBatching": {
+      "type": "boolean",
+      "description": "Whether connector supports batch operations",
+      "default": false
+    },
+    "supportsOAuth": {
+      "type": "boolean",
+      "description": "Whether connector supports OAuth authentication",
+      "default": false
+    },
+    "minimumPlatformVersion": {
+      "type": "string",
+      "description": "Minimum Bounex platform version required",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "default": "1.0.0"
+    },
+    "dependencies": {
+      "type": "string",
+      "description": "JSON array of required dependencies",
+      "contentMediaType": "application/json"
+    },
+    "requiredPermissions": {
+      "type": "string",
+      "description": "JSON array of required permissions",
+      "contentMediaType": "application/json"
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (SPDX format)",
+      "examples": ["MIT", "Apache-2.0", "GPL-3.0"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for searchability",
+      "maxItems": 10
+    },
+    "author": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

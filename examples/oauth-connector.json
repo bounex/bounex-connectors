@@ -1,0 +1,24 @@
+{
+  "name": "OAuth Example Connector",
+  "slug": "oauth-example",
+  "version": "1.0.0",
+  "description": "Example connector demonstrating OAuth 2.0 authentication flow",
+  "publisher": "Bounex Team",
+  "type": "Community",
+  "category": "Other",
+  "iconUrl": "https://example.com/oauth-icon.svg",
+  "documentationUrl": "https://docs.example.com/oauth",
+  "configurationSchema": "{\"type\":\"object\",\"title\":\"OAuth Configuration\",\"properties\":{\"baseUrl\":{\"type\":\"string\",\"title\":\"API Base URL\",\"default\":\"https://api.example.com\",\"readonly\":true},\"apiVersion\":{\"type\":\"string\",\"title\":\"API Version\",\"default\":\"v1\",\"enum\":[\"v1\",\"v2\"]},\"timeout\":{\"type\":\"integer\",\"title\":\"Timeout (ms)\",\"default\":30000}},\"required\":[\"baseUrl\"]}",
+  "authenticationSchema": "{\"type\":\"object\",\"title\":\"OAuth 2.0 Authentication\",\"properties\":{\"clientId\":{\"type\":\"string\",\"title\":\"Client ID\",\"description\":\"OAuth application client ID\"},\"clientSecret\":{\"type\":\"string\",\"title\":\"Client Secret\",\"description\":\"OAuth application secret\",\"format\":\"password\"},\"authorizationUrl\":{\"type\":\"string\",\"title\":\"Authorization URL\",\"description\":\"OAuth authorization endpoint\",\"format\":\"uri\",\"default\":\"https://auth.example.com/oauth/authorize\"},\"tokenUrl\":{\"type\":\"string\",\"title\":\"Token URL\",\"description\":\"OAuth token endpoint\",\"format\":\"uri\",\"default\":\"https://auth.example.com/oauth/token\"},\"scopes\":{\"type\":\"array\",\"title\":\"Scopes\",\"description\":\"Required OAuth scopes\",\"items\":{\"type\":\"string\"},\"default\":[\"read\",\"write\"]},\"redirectUri\":{\"type\":\"string\",\"title\":\"Redirect URI\",\"description\":\"OAuth callback URL\",\"format\":\"uri\"}},\"required\":[\"clientId\",\"clientSecret\",\"redirectUri\"]}",
+  "supportedOperations": "[{\"id\":\"get_profile\",\"name\":\"Get Profile\",\"method\":\"GET\",\"path\":\"/me\",\"description\":\"Get authenticated user profile\",\"requiresAuth\":true},{\"id\":\"get_resources\",\"name\":\"Get Resources\",\"method\":\"GET\",\"path\":\"/resources\",\"description\":\"List available resources\",\"requiresAuth\":true},{\"id\":\"create_resource\",\"name\":\"Create Resource\",\"method\":\"POST\",\"path\":\"/resources\",\"description\":\"Create a new resource\",\"requiresAuth\":true,\"requiredScopes\":[\"write\"]}]",
+  "supportsWebhooks": true,
+  "supportsBatching": false,
+  "supportsOAuth": true,
+  "minimumPlatformVersion": "1.0.0",
+  "license": "MIT",
+  "tags": ["oauth", "oauth2", "authentication", "example"],
+  "author": {
+    "name": "Bounex Team",
+    "email": "connectors@bounex.com"
+  }
+}

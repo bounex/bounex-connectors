@@ -1,0 +1,27 @@
+{
+  "name": "Stripe",
+  "slug": "stripe",
+  "version": "1.5.0",
+  "description": "Payment processing and subscription management with Stripe API. Support for charges, customers, subscriptions, invoices, and webhooks.",
+  "publisher": "Bounex Community",
+  "type": "Standard",
+  "category": "Finance",
+  "iconUrl": "https://cdn.bounex.com/connectors/stripe.svg",
+  "documentationUrl": "https://docs.bounex.com/connectors/stripe",
+  "configurationSchema": "{\"type\":\"object\",\"title\":\"Stripe Configuration\",\"properties\":{\"baseUrl\":{\"type\":\"string\",\"title\":\"API Base URL\",\"default\":\"https://api.stripe.com\",\"readonly\":true},\"apiVersion\":{\"type\":\"string\",\"title\":\"API Version\",\"description\":\"Stripe API version\",\"default\":\"2023-10-16\"},\"timeout\":{\"type\":\"integer\",\"title\":\"Request Timeout (ms)\",\"default\":30000,\"minimum\":5000,\"maximum\":60000},\"maxRetries\":{\"type\":\"integer\",\"title\":\"Max Retry Attempts\",\"default\":2,\"minimum\":0,\"maximum\":5}},\"required\":[\"baseUrl\",\"apiVersion\"]}",
+  "authenticationSchema": "{\"type\":\"object\",\"title\":\"Stripe Authentication\",\"properties\":{\"secretKey\":{\"type\":\"string\",\"title\":\"Secret Key\",\"description\":\"Stripe secret API key (sk_test_... or sk_live_...)\",\"format\":\"password\",\"pattern\":\"^sk_(test|live)_[a-zA-Z0-9]+$\"},\"publishableKey\":{\"type\":\"string\",\"title\":\"Publishable Key\",\"description\":\"Stripe publishable key (optional, for client-side operations)\",\"pattern\":\"^pk_(test|live)_[a-zA-Z0-9]+$\"}},\"required\":[\"secretKey\"]}",
+  "supportedOperations": "[{\"id\":\"create_charge\",\"name\":\"Create Charge\",\"method\":\"POST\",\"path\":\"/v1/charges\",\"description\":\"Create a new charge\"},{\"id\":\"retrieve_charge\",\"name\":\"Retrieve Charge\",\"method\":\"GET\",\"path\":\"/v1/charges/{id}\",\"description\":\"Retrieve charge details\"},{\"id\":\"list_charges\",\"name\":\"List Charges\",\"method\":\"GET\",\"path\":\"/v1/charges\",\"description\":\"List all charges\"},{\"id\":\"create_customer\",\"name\":\"Create Customer\",\"method\":\"POST\",\"path\":\"/v1/customers\",\"description\":\"Create a new customer\"},{\"id\":\"retrieve_customer\",\"name\":\"Retrieve Customer\",\"method\":\"GET\",\"path\":\"/v1/customers/{id}\",\"description\":\"Retrieve customer details\"},{\"id\":\"update_customer\",\"name\":\"Update Customer\",\"method\":\"POST\",\"path\":\"/v1/customers/{id}\",\"description\":\"Update customer information\"},{\"id\":\"delete_customer\",\"name\":\"Delete Customer\",\"method\":\"DELETE\",\"path\":\"/v1/customers/{id}\",\"description\":\"Delete a customer\"},{\"id\":\"create_subscription\",\"name\":\"Create Subscription\",\"method\":\"POST\",\"path\":\"/v1/subscriptions\",\"description\":\"Create a new subscription\"},{\"id\":\"cancel_subscription\",\"name\":\"Cancel Subscription\",\"method\":\"DELETE\",\"path\":\"/v1/subscriptions/{id}\",\"description\":\"Cancel a subscription\"},{\"id\":\"create_invoice\",\"name\":\"Create Invoice\",\"method\":\"POST\",\"path\":\"/v1/invoices\",\"description\":\"Create a new invoice\"},{\"id\":\"retrieve_balance\",\"name\":\"Retrieve Balance\",\"method\":\"GET\",\"path\":\"/v1/balance\",\"description\":\"Retrieve account balance\"}]",
+  "supportsWebhooks": true,
+  "supportsBatching": false,
+  "supportsOAuth": true,
+  "minimumPlatformVersion": "1.0.0",
+  "dependencies": "{\"packages\":[\"Newtonsoft.Json\",\"System.Net.Http\"]}",
+  "requiredPermissions": "{\"permissions\":[\"network.http\",\"webhook.receive\"]}",
+  "license": "MIT",
+  "tags": ["payment", "stripe", "finance", "subscription", "billing"],
+  "author": {
+    "name": "Bounex Community",
+    "email": "connectors@bounex.com",
+    "url": "https://bounex.com"
+  }
+}

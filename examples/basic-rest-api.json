@@ -1,0 +1,25 @@
+{
+  "name": "Example REST API",
+  "slug": "example-rest-api",
+  "version": "1.0.0",
+  "description": "Basic REST API connector template with API key authentication",
+  "publisher": "Bounex Team",
+  "type": "Community",
+  "category": "Other",
+  "iconUrl": "https://example.com/icon.svg",
+  "documentationUrl": "https://docs.example.com/api",
+  "configurationSchema": "{\"type\":\"object\",\"title\":\"API Configuration\",\"properties\":{\"baseUrl\":{\"type\":\"string\",\"title\":\"API Base URL\",\"description\":\"Base URL for the API\",\"default\":\"https://api.example.com\"},\"timeout\":{\"type\":\"integer\",\"title\":\"Timeout (ms)\",\"description\":\"Request timeout in milliseconds\",\"default\":30000,\"minimum\":1000,\"maximum\":120000},\"retryCount\":{\"type\":\"integer\",\"title\":\"Retry Count\",\"description\":\"Number of retry attempts\",\"default\":3,\"minimum\":0,\"maximum\":5}},\"required\":[\"baseUrl\"]}",
+  "authenticationSchema": "{\"type\":\"object\",\"title\":\"API Key Authentication\",\"properties\":{\"apiKey\":{\"type\":\"string\",\"title\":\"API Key\",\"description\":\"Your API key\",\"format\":\"password\"},\"headerName\":{\"type\":\"string\",\"title\":\"Header Name\",\"description\":\"HTTP header for API key\",\"default\":\"X-API-Key\"}},\"required\":[\"apiKey\"]}",
+  "supportedOperations": "[{\"id\":\"get_users\",\"name\":\"Get Users\",\"method\":\"GET\",\"path\":\"/users\",\"description\":\"Retrieve list of users\"},{\"id\":\"create_user\",\"name\":\"Create User\",\"method\":\"POST\",\"path\":\"/users\",\"description\":\"Create a new user\"},{\"id\":\"get_user\",\"name\":\"Get User\",\"method\":\"GET\",\"path\":\"/users/{id}\",\"description\":\"Get user by ID\"},{\"id\":\"update_user\",\"name\":\"Update User\",\"method\":\"PUT\",\"path\":\"/users/{id}\",\"description\":\"Update user information\"},{\"id\":\"delete_user\",\"name\":\"Delete User\",\"method\":\"DELETE\",\"path\":\"/users/{id}\",\"description\":\"Delete a user\"}]",
+  "supportsWebhooks": false,
+  "supportsBatching": false,
+  "supportsOAuth": false,
+  "minimumPlatformVersion": "1.0.0",
+  "license": "MIT",
+  "tags": ["rest", "api", "example", "template"],
+  "author": {
+    "name": "Bounex Team",
+    "email": "connectors@bounex.com",
+    "url": "https://bounex.com"
+  }
+}

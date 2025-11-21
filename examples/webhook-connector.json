@@ -1,0 +1,27 @@
+{
+  "name": "Webhook Example Connector",
+  "slug": "webhook-example",
+  "version": "1.0.0",
+  "description": "Example connector demonstrating webhook support and event subscriptions",
+  "publisher": "Bounex Team",
+  "type": "Community",
+  "category": "Communication",
+  "iconUrl": "https://example.com/webhook-icon.svg",
+  "documentationUrl": "https://docs.example.com/webhooks",
+  "configurationSchema": "{\"type\":\"object\",\"title\":\"Webhook Configuration\",\"properties\":{\"baseUrl\":{\"type\":\"string\",\"title\":\"API Base URL\",\"default\":\"https://api.example.com\"},\"webhookSecret\":{\"type\":\"string\",\"title\":\"Webhook Secret\",\"description\":\"Secret for webhook signature validation\",\"format\":\"password\"},\"enableSignatureValidation\":{\"type\":\"boolean\",\"title\":\"Enable Signature Validation\",\"description\":\"Validate webhook signatures\",\"default\":true},\"eventTypes\":{\"type\":\"array\",\"title\":\"Event Types\",\"description\":\"Events to subscribe to\",\"items\":{\"type\":\"string\",\"enum\":[\"user.created\",\"user.updated\",\"user.deleted\",\"order.created\",\"order.completed\"]},\"default\":[\"user.created\",\"order.created\"]}},\"required\":[\"baseUrl\"]}",
+  "authenticationSchema": "{\"type\":\"object\",\"title\":\"Bearer Token Authentication\",\"properties\":{\"accessToken\":{\"type\":\"string\",\"title\":\"Access Token\",\"description\":\"Bearer token for API access\",\"format\":\"password\"}},\"required\":[\"accessToken\"]}",
+  "supportedOperations": "[{\"id\":\"subscribe_webhook\",\"name\":\"Subscribe Webhook\",\"method\":\"POST\",\"path\":\"/webhooks\",\"description\":\"Register webhook endpoint\"},{\"id\":\"unsubscribe_webhook\",\"name\":\"Unsubscribe Webhook\",\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"description\":\"Remove webhook subscription\"},{\"id\":\"list_webhooks\",\"name\":\"List Webhooks\",\"method\":\"GET\",\"path\":\"/webhooks\",\"description\":\"List active webhooks\"},{\"id\":\"test_webhook\",\"name\":\"Test Webhook\",\"method\":\"POST\",\"path\":\"/webhooks/{id}/test\",\"description\":\"Send test event to webhook\"}]",
+  "supportsWebhooks": true,
+  "supportsBatching": false,
+  "supportsOAuth": false,
+  "minimumPlatformVersion": "1.0.0",
+  "dependencies": "{\"packages\":[\"Bounex.Core.Webhooks\",\"Bounex.Security.HmacValidation\"]}",
+  "requiredPermissions": "{\"permissions\":[\"network.http\",\"webhook.receive\",\"webhook.validate\"]}",
+  "license": "MIT",
+  "tags": ["webhook", "events", "real-time", "example"],
+  "author": {
+    "name": "Bounex Team",
+    "email": "connectors@bounex.com",
+    "url": "https://bounex.com"
+  }
+}

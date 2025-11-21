@@ -1,0 +1,29 @@
+{
+  "name": "bounex-connector-marketplace",
+  "version": "1.0.0",
+  "description": "Bounex Community Connector Marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bounex/bounex-connectors.git"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "validate:all": "for file in connectors/**/*.json; do node scripts/validate.js $file || exit 1; done",
+    "format": "prettier --write '**/*.{json,md}'",
+    "test": "npm run validate:all"
+  },
+  "keywords": [
+    "bounex",
+    "connectors",
+    "integrations",
+    "marketplace",
+    "community"
+  ],
+  "author": "Bounex Team",
+  "license": "MIT",
+  "devDependencies": {
+    "ajv": "^8.12.0",
+    "ajv-cli": "^5.0.0",
+    "prettier": "^3.1.0"
+  }
+}
